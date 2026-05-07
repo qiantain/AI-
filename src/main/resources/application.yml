@@ -1,0 +1,67 @@
+spring:
+    application:
+        name: mini-ai-agent
+    ai:
+        retry:
+            max-attempts: 3  #设置最大的重试次数
+
+        dashscope:
+            api-key: "sk-709788f8af564f42af1149350736eec9"
+            chat:
+                options:
+                    model: qwen-plus
+            embedding:
+                options:
+                    dimensions: 1024
+                    model: text-embedding-v4
+
+        mcp:
+            client:
+                #enabled: true
+
+                #stdio:
+                 #   servers-configuration: classpath:mcp-servers.json
+#                sse:
+#                    connections:
+#                        server1:
+#                            url: http://localhost:8127
+
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/springai
+        username: root
+        password: 123456
+
+
+
+server:
+    port: 8080
+    servlet:
+        context-path: /api
+mybatis-plus:
+    type-handlers-package: org.example.cmmaiagent2.handler
+    global-config:
+      db-config:
+          logic-delete-field: idDelete
+          logic-delete-value: 1
+          logic-not-delete-value: 0
+# springdoc-openapi
+springdoc:
+    swagger-ui:
+        path: /swagger-ui.html
+        tags-sorter: alpha
+        operations-sorter: alpha
+    api-docs:
+        path: /v3/api-docs
+    group-configs:
+        - group: 'default'
+          paths-to-match: '/**'
+          packages-to-scan: org.example.cmmaiagent2.controller
+# knife4j
+knife4j:
+    enable: true
+    setting:
+        language: zh_cn
+logging:
+    level:
+      org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: debug
